@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoFarm KE | Animal Nutrition, Livestock Consultancy & GIS Solutions</title>
+    <meta name="description" content="GeoFarm KE provides professional animal nutrition, livestock consultancy, GIS mapping, research support, and sustainable agricultural advisory services in Kenya and beyond.">
+    <style>
+        :root {
+            --primary: #1b5e20;
+            --secondary: #f9f9f9;
+            --accent: #fdd835;
+            --text: #222;
+            --muted: #555;
+            --border: #e0e0e0;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #fff;
+        }
+        header {
+            background: linear-gradient(135deg, #1b5e20, #4caf50);
+            color: white;
+            padding: 1rem 1.5rem;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        .brand img {
+            width: 68px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            background: white;
+            padding: 0.25rem;
+        }
+        .brand span {
+            display: block;
+            letter-spacing: 0.08em;
+        }
+        nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.2s ease;
+        }
+        nav a:hover {
+            opacity: 0.8;
+        }
+        .hero {
+            padding: 4rem 1.5rem 2rem;
+            text-align: center;
+            background: #f1f8ed;
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            line-height: 1.05;
+        }
+        .hero p {
+            max-width: 760px;
+            margin: 1rem auto 2rem;
+            font-size: 1.05rem;
+            color: var(--muted);
+        }
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .button,
+        .button-secondary {
+            border: none;
+            padding: 0.95rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 32px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .button {
+            background-color: #1b5e20;
+            color: white;
+        }
+        .button-secondary {
+            background-color: white;
+            color: #1b5e20;
+            border: 2px solid #1b5e20;
+        }
+        .button:hover,
+        .button-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+        section {
+            padding: 3rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            margin-bottom: 1rem;
+            color: #1b5e20;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.95rem;
+        }
+        .section-heading {
+            margin: 0 0 1rem;
+            font-size: clamp(2rem, 3vw, 2.75rem);
+        }
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #1b5e20;
+        }
+        .card p {
+            color: var(--muted);
+        }
+        .highlight-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.75rem;
+        }
+        .highlight-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .highlight-list strong {
+            min-width: 8rem;
+            color: #1b5e20;
+        }
+        .stats {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+        }
+        .stat-card {
+            background: #e8f5e9;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-card h3 {
+            margin: 0;
+            font-size: 2rem;
+            color: #1b5e20;
+        }
+        .stat-card p {
+            margin: 0.5rem 0 0;
+            color: var(--muted);
+        }
+        .testimonial {
+            background: #f9fbe7;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid #dcedc8;
+        }
+        .testimonial p {
+            margin: 0 0 1rem;
+        }
+        .testimonial cite {
+            display: block;
+            font-style: normal;
+            font-weight: 700;
+            color: #1b5e20;
+        }
+        .faq-item {
+            border-top: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+        .faq-item:first-child {
+            border-top: none;
+        }
+        .faq-item h4 {
+            margin: 0 0 0.5rem;
+            font-size: 1.05rem;
+        }
+        .contact-grid {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+        }
+        .contact-card {
+            background: #f5f5f5;
+            border-radius: 16px;
+            padding: 1.75rem;
+            border: 1px solid var(--border);
+        }
+        .contact-card h3 {
+            margin-top: 0;
+            color: #1b5e20;
+        }
+        .footer {
+            background: #1b5e20;
+            color: white;
+            padding: 2rem 1.5rem;
+        }
+        .footer-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer a {
+            color: #c8e6c9;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 900px) {
+            .grid-2,
+            .grid-3,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            nav {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="topbar">
+            <div class="brand">
+                <img src="geofarm-logo.png" alt="GeoFarm KE logo">
+                <span>GeoFarm KE</span>
+            </div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <p class="section-title">Professional Animal Nutrition & Livestock Consultancy</p>
+        <h1>Smart Agricultural & Geospatial Solutions for Sustainable Development</h1>
+        <p>GeoFarm KE combines animal science, livestock production expertise, and data-driven technologies to help farmers, agribusinesses, institutions, and NGOs improve productivity, animal health, and farm profitability.</p>
+        <div class="cta-group">
+            <button class="button">Request Consultation</button>
+            <button class="button-secondary">Explore Services</button>
+            <button class="button-secondary">Contact Us</button>
+        </div>
+    </section>
+
+    <section id="about">
+        <p class="section-title">About Us</p>
+        <h2 class="section-heading">GeoFarm KE</h2>
+        <p>GeoFarm KE is a leading provider of professional animal nutrition and livestock consultancy solutions. With years of experience in the field, we offer expert advice and tailored solutions to help farmers optimize their operations and improve animal health and productivity.</p>
+        <p>Our team of specialists combines deep knowledge of animal science, nutrition, and sustainable farming practices to deliver results-driven consultancy.</p>
+    </section>
+
+    <section>
+        <p class="section-title">Why Choose Us</p>
+        <div class="grid grid-3">
+            <div class="card">
+                <h3>Professional Expertise</h3>
+                <p>High-quality consultancy backed by academic knowledge, technical expertise, and practical field experience.</p>
+            </div>
+            <div class="card">
+                <h3>Innovative Technology</h3>
+                <p>GIS, GPS, remote sensing, digital mapping, and data analysis tools deliver accurate and reliable results.</p>
+            </div>
+            <div class="card">
+                <h3>Client-Focused Solutions</h3>
+                <p>Every project is tailored to meet the specific needs and goals of our clients.</p>
+            </div>
+            <div class="card">
+                <h3>Sustainable Approach</h3>
+                <p>We promote climate-smart agriculture, efficient resource management, and environmentally sustainable practices.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <p class="section-title">Core Services</p>
+        <h2 class="section-heading">Our Core Services</h2>
+        <div class="grid grid-2">
+            <div class="card">
+                <h3>Animal Nutrition & Livestock Consultancy</h3>
+                <p>Professional guidance on animal feeding, livestock production, feed formulation, dairy management, poultry nutrition, and sustainable livestock systems.</p>
+            </div>
+            <div class="card">
+                <h3>Research & Data Analysis</h3>
+                <p>Support in livestock research, statistical analysis, farm data interpretation, scientific reporting, and monitoring & evaluation.</p>
+            </div>
+            <div class="card">
+                <h3>Training & Farm Advisory</h3>
+                <p>Practical training on animal nutrition, feed management, dairy production, poultry farming, and modern livestock practices.</p>
+            </div>
+            <div class="card">
+                <h3>Agribusiness & Farm Management</h3>
+                <p>Practical management strategies for profitable and sustainable livestock enterprises, including budgeting, planning, and market support.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <p class="section-title">Services Overview</p>
+        <div class="grid grid-3">
+            <div class="card">
+                <h3>Animal Nutrition Consultancy</h3>
+                <ul class="highlight-list">
+                    <li><strong>Feed formulation:</strong> Ration balancing for dairy, poultry, goats, sheep, pigs.</li>
+                    <li><strong>Nutrition planning:</strong> Mineral supplementation and cost optimization.</li>
+                    <li><strong>Livestock health:</strong> Better productivity with healthier animals.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Livestock Production Consultancy</h3>
+                <ul class="highlight-list">
+                    <li><strong>Farm systems:</strong> Dairy, poultry, beef, and small ruminant production.</li>
+                    <li><strong>GIS solutions:</strong> Remote sensing, mapping, and spatial analysis.</li>
+                    <li><strong>Biosecurity:</strong> Housing design, hygiene, and productivity assessment.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Research & Data Analysis</h3>
+                <ul class="highlight-list">
+                    <li><strong>Proposal support:</strong> Research design, questionnaires, and reporting.</li>
+                    <li><strong>Data tools:</strong> SPSS, STATA, R, and Excel analysis.</li>
+                    <li><strong>Visualization:</strong> Graphs, interpretations, and evidence-based recommendations.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <p class="section-title">Our Projects</p>
+        <h2 class="section-heading">Featured Projects</h2>
+        <div class="grid grid-2">
+            <div class="card">
+                <h3>Agricultural Land Suitability Mapping</h3>
+                <p>Developed GIS-based land suitability maps to support crop selection and agricultural planning.</p>
+            </div>
+            <div class="card">
+                <h3>Irrigation Planning Project</h3>
+                <p>Designed irrigation schedules and water management plans to improve farm productivity.</p>
+            </div>
+            <div class="card">
+                <h3>Environmental Resource Mapping</h3>
+                <p>Conducted spatial analysis and environmental mapping for sustainable land management.</p>
+            </div>
+            <div class="card">
+                <h3>Research Data Analysis Support</h3>
+                <p>Provided statistical analysis and interpretation for academic and institutional research projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <p class="section-title">Client Feedback</p>
+        <h2 class="section-heading">What Our Clients Say</h2>
+        <div class="grid grid-2">
+            <div class="testimonial">
+                <p>"GeoFarm KE helped us improve irrigation planning and farm productivity through accurate mapping and professional advisory services."</p>
+                <cite>— Agribusiness Client</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Their GIS analysis and research support were professional, timely, and highly reliable."</p>
+                <cite>— Research Organization</cite>
+            </div>
+            <div class="testimonial">
+                <p>"GeoFarm KE provided exceptional GIS mapping services that greatly improved our project planning and implementation."</p>
+                <cite>— Development Organization</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Their agricultural consultancy services helped us optimize irrigation and improve crop productivity."</p>
+                <cite>— Farm Client</cite>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <p class="section-title">Numbers That Matter</p>
+        <div class="stats">
+            <div class="stat-card">
+                <h3>100%</h3>
+                <p>Client-Focused Solutions</p>
+            </div>
+            <div class="stat-card">
+                <h3>Reliable</h3>
+                <p>Data-Driven Decision Support</p>
+            </div>
+            <div class="stat-card">
+                <h3>Innovative</h3>
+                <p>GIS & Agricultural Technologies</p>
+            </div>
+            <div class="stat-card">
+                <h3>Sustainable</h3>
+                <p>Development Approach</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <p class="section-title">FAQ</p>
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+        <div class="card">
+            <div class="faq-item">
+                <h4>What services does GeoFarm KE offer?</h4>
+                <p>We provide agricultural consultancy, GIS mapping, irrigation management, environmental consultancy, research support, and data analysis services.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Do you offer online consultations?</h4>
+                <p>Yes. We provide both physical and virtual consultancy services.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Which areas do you serve?</h4>
+                <p>We serve clients across Kenya and are open to regional and international collaborations.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Can you support academic research projects?</h4>
+                <p>Yes. We assist with proposal development, data analysis, report writing, and research consultancy.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Do you provide GIS training?</h4>
+                <p>Yes. We offer GIS, data analysis, and agricultural technology training programs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <p class="section-title">Contact</p>
+        <h2 class="section-heading">Ready to Transform Your Project?</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Contact Information</h3>
+                <p>Phone: +254 703340530</p>
+                <p>Email: info@geofarmke.com</p>
+                <p>Website: www.geofarmke.com</p>
+                <p>Location: Nairobi, Kenya</p>
+                <div style="margin-top: 1rem;">
+                    <button class="button">Book Consultation</button>
+                </div>
+            </div>
+            <div class="contact-card">
+                <h3>Send a Message</h3>
+                <p><strong>Full Name</strong></p>
+                <p><input type="text" placeholder="Your Name" style="width:100%;padding:0.9rem;border:1px solid var(--border);border-radius:10px;"></p>
+                <p><strong>Email Address</strong></p>
+                <p><input type="email" placeholder="you@example.com" style="width:100%;padding:0.9rem;border:1px solid var(--border);border-radius:10px;"></p>
+                <p><strong>Phone Number</strong></p>
+                <p><input type="tel" placeholder="+254 700 000 000" style="width:100%;padding:0.9rem;border:1px solid var(--border);border-radius:10px;"></p>
+                <p><strong>Service Needed</strong></p>
+                <p><input type="text" placeholder="Consultancy, GIS, Research support" style="width:100%;padding:0.9rem;border:1px solid var(--border);border-radius:10px;"></p>
+                <p><strong>Message</strong></p>
+                <p><textarea rows="4" placeholder="Tell us how we can help" style="width:100%;padding:0.9rem;border:1px solid var(--border);border-radius:10px;"></textarea></p>
+                <button class="button-secondary" style="width:100%;">Send Message</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h3>GeoFarm KE</h3>
+                <p>Smart Agricultural & Geospatial Solutions for Sustainable Development.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <p><a href="#about">Home</a></p>
+                <p><a href="#about">About Us</a></p>
+                <p><a href="#services">Services</a></p>
+                <p><a href="#projects">Projects</a></p>
+                <p><a href="#contact">Contact</a></p>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <p>Agricultural Consultancy</p>
+                <p>GIS & Mapping</p>
+                <p>Irrigation Management</p>
+                <p>Environmental Consultancy</p>
+                <p>Research & Data Analysis</p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Email: info@geofarmke.com</p>
+                <p>Phone: +254 703340530</p>
+                <p>Location: Nairobi, Kenya</p>
+            </div>
+        </div>
+        <p style="margin-top: 1.5rem; text-align:center; color:#c8e6c9;">© 2026 GeoFarm KE. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
